@@ -1,0 +1,23 @@
+{
+  "schema": "yodx-plugin-v1",
+  "apiVersion": "1",
+  "publisher": "Example",
+  "version": "1.0.0",
+  "id": "example.catalog",
+  "name": "公开资料",
+  "description": "预览并保存公开条目。",
+  "contributes": {
+    "source": {
+      "scope": "https://example.org/public/",
+      "start": "https://example.org/public/1.json",
+      "items": "items",
+      "next": "next",
+      "fields": {
+        "id": "uid",
+        "url": "link",
+        "title": "title",
+        "text": "body"
+      }
+    }
+  }
+}

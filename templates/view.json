@@ -1,0 +1,20 @@
+{
+  "schema": "yodx-plugin-v1",
+  "apiVersion": "1",
+  "publisher": "Example",
+  "version": "1.0.0",
+  "id": "example.tags",
+  "name": "标签一览",
+  "description": "在表格中展示选中资料的标签。",
+  "contributes": {
+    "views": [
+      {
+        "id": "topics",
+        "placement": "item.results",
+        "label": "标签一览",
+        "input": "selection.tags",
+        "output": "table"
+      }
+    ]
+  }
+}

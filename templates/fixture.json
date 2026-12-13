@@ -1,0 +1,28 @@
+{
+  "chapters": [
+    {
+      "time": "00:00",
+      "text": "为什么月球有环形山？"
+    },
+    {
+      "time": "00:54",
+      "text": "撞击留下的痕迹"
+    }
+  ],
+  "summary": "月球地貌与撞击。",
+  "tags": [
+    "月球",
+    "天文学"
+  ],
+  "page": {
+    "items": [
+      {
+        "uid": 1,
+        "link": "https://example.org/public/item.json",
+        "title": "月球地貌",
+        "body": "这是本地演示数据。"
+      }
+    ],
+    "next": "https://example.org/public/2.json"
+  }
+}

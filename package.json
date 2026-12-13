@@ -1,0 +1,13 @@
+{
+  "name": "yodx-plugin-sdk",
+  "version": "1.0.0",
+  "description": "Build, preview and sign YoDX actions, views and public sources",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": "github:Song367/yodx-plugin-sdk",
+  "engines": {"node": ">=22"},
+  "bin": {"yodx": "./cli.mjs"},
+  "exports": {".":{"types":"./protocol.d.mts","import":"./protocol.mjs"}},
+  "scripts": {"test": "node --test"},
+  "files": ["cli.mjs","protocol.mjs","protocol.d.mts","templates","schema.json","LICENSE","README.md"]
+}

@@ -1,0 +1,188 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "apiVersion",
+    "publisher",
+    "version",
+    "id",
+    "name",
+    "description",
+    "contributes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "yodx-plugin-v1"
+    },
+    "apiVersion": {
+      "const": "1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "contributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "placement",
+              "input",
+              "output"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "placement": {
+                "enum": [
+                  "item.detail",
+                  "item.results"
+                ]
+              },
+              "input": {
+                "enum": [
+                  "selection.chapters",
+                  "selection.summary",
+                  "selection.tags"
+                ]
+              },
+              "output": {
+                "enum": [
+                  "timeline",
+                  "list",
+                  "table"
+                ]
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "placement",
+              "input",
+              "output"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "placement": {
+                "enum": [
+                  "item.detail",
+                  "item.results"
+                ]
+              },
+              "input": {
+                "enum": [
+                  "selection.chapters",
+                  "selection.summary",
+                  "selection.tags"
+                ]
+              },
+              "output": {
+                "enum": [
+                  "timeline",
+                  "list",
+                  "table"
+                ]
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "start",
+            "items",
+            "fields"
+          ],
+          "properties": {
+            "scope": {
+              "type": "string"
+            },
+            "mediaScope": {
+              "type": "string"
+            },
+            "start": {
+              "type": "string"
+            },
+            "items": {
+              "type": "string"
+            },
+            "next": {
+              "type": "string"
+            },
+            "fields": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "url"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "media": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
