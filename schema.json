@@ -181,7 +181,18 @@
               }
             }
           }
+        },
+        "connector": {
+          "const": "obsidian-v1"
         }
+      },
+      "if": {
+        "required": [
+          "connector"
+        ]
+      },
+      "then": {
+        "maxProperties": 1
       }
     }
   }

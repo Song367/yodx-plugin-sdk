@@ -1,6 +1,6 @@
 {
   "name": "yodx-plugin-sdk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Build, preview and sign YoDX actions, views and public sources",
   "type": "module",
   "license": "Apache-2.0",

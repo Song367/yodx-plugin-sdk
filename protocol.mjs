@@ -111,7 +111,10 @@ export function parsePlugin(p) {
   check(!/^yo!?\s*dx$/i.test(p.publisher), "publisher", "use your own name");
   const c = p.contributes,
     ids = new Set();
-  object(c, "contributes", [], ["actions", "views", "source"]);
+  object(c, "contributes", [], ["actions", "views", "source", "connector"]);
+  if (Object.hasOwn(c, "connector")) {
+    check(c.connector === "obsidian-v1" && Object.keys(c).length === 1, "connector", "use only the supported host connector");
+  }
   for (const type of ["actions", "views"]) {
     if (!Object.hasOwn(c, type)) continue;
     check(
@@ -190,9 +193,9 @@ export function parsePlugin(p) {
     );
   }
   check(
-    ids.size || c.source,
+    ids.size || c.source || c.connector,
     "contributes",
-    "provide actions, views or source",
+    "provide actions, views, source or connector",
   );
   return p;
 }
@@ -200,10 +203,12 @@ export const definePlugin = parsePlugin;
 export function permissions(plugin) {
   const {
     source: s,
+    connector,
     actions = [],
     views = [],
   } = parsePlugin(plugin).contributes;
   const out = [...actions, ...views].map((t) => t.input);
+  if (connector) out.push("obsidian.readSelected", "obsidian.writeManaged");
   if (s)
     out.push(
       "GET " + s.scope,

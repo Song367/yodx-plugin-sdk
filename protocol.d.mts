@@ -28,7 +28,7 @@ export interface Plugin {
   name: string;
   publisher: string;
   description: string;
-  contributes: { actions?: Tool[]; views?: Tool[]; source?: Source };
+  contributes: { actions?: Tool[]; views?: Tool[]; source?: Source; connector?: "obsidian-v1" };
 }
 export interface Entry {
   id: string;
